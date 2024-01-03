@@ -27,10 +27,20 @@ PREFERRED_PROVIDER_virtual/mfrfwlib ?= "fwupgrade-lib"
 VIRTUAL-RUNTIME_mfrlib = "mfrlibs-rpi"
 VIRTUAL-RUNTIME_dtcpmgr = ""
 
+#Enable Thunder4
+DISTRO_FEATURES_append = " wpe_r4"
+
 DISTRO_FEATURES_append = " streamfs"
 
 DISTRO_FEATURES_append = " cobalt-plugin"
 DISTRO_FEATURES_remove_aarch64 = " cobalt-plugin"
+
+# Comcast forcefully enabled the Cobalt + Evergreen build but it causing critical issue in youtube.
+# So, we disabled the Evergreen by adding libcobalt distro.
+# Once the youtube issue resolved will remove this fix.
+DISTRO_FEATURES_append = " libcobalt"
+
+DISTRO_FEATURES_remove = " cobalt-24"
 
 DISTRO_FEATURES_append = " parodus"
 DISTRO_FEATURES_append = " ledmgr"
@@ -70,9 +80,6 @@ DISTRO_FEATURES_append = " thunder_security_disable"
 DISTRO_FEATURES_append = " enable_icrypto_openssl"
 DISTRO_FEATURES_remove = "netflix_cryptanium"
 
-# OCDM CAS support
-DISTRO_FEATURES_append = " external-cas"
-
 # Containerization support
 DISTRO_FEATURES_append = " build_rfc_enabled"
 
@@ -90,10 +97,10 @@ HOSTTOOLS += " python python2.7"
 # globally disables this feature (for all images supported)
 IMAGE_FEATURES_remove = "read-only-rootfs"
 
-# Upgrade wpe-webkit to 2.28
+# Upgrade wpe-webkit to 2.38
 # The WEBBACKENDS will be migrated to meta-rdk when all other platforms have moved to a later version of wpe-webkit, e.g. 2.38
-DISTRO_FEATURES_append = " wpe-2.28"
-WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'webkitbrowser-plugin', 'rdkbrowser2', d)}"
+DISTRO_FEATURES_append = " wpe-2.38"
+WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.38', 'webkitbrowser-plugin', 'rdkbrowser2', d)}"
 
 #Upgrade Gstreamer to 1.18
 DISTRO_FEATURES_append = " gstreamer1_18"
